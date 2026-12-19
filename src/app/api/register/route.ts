@@ -23,7 +23,7 @@ export async function POST(req:NextRequest){
     const {data,error}=await supabase.from("student_accounts").insert({
       student_id_hash:studentIdHash,password_hash:passwordHash,department,batch,interests,verification_status:"pending"
     }).select("id").single();
-    if(error) return jsonError("Registration could not be saved. Check database setup.",500);
+    if(error){ console.error("BAUET registration insert failed:", {code:error.code,message:error.message,details:error.details,hint:error.hint}); return jsonError(`Database error (${error.code||"unknown"}): ${error.message}`,500); }
     return Response.json({ok:true,requestId:data.id,message:"Registration submitted. An administrator must verify your student status."},{status:201});
   }catch(e){return jsonError(e instanceof Error?e.message:"Unexpected server error.",500);}
 }
