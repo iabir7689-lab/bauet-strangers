@@ -1,5 +1,5 @@
 import { NextRequest } from "next/server";
-import { db, setSession, jsonError } from "@/lib/server";
+import { db, setSession, currentUser, jsonError } from "@/lib/server";
 
 export async function POST(req: NextRequest) {
   try {
