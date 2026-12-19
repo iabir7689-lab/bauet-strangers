@@ -1,0 +1,23 @@
+"use client";
+import {useEffect,useState} from "react";
+import Link from "next/link";
+type Req={id:string;requester_id:string;recipient_id:string;created_at:string};
+type Friend={id:string;friendId:string;created_at:string};
+export default function FriendsPage(){
+ const [lang,setLang]=useState<"en"|"bn">("en");
+ const [data,setData]=useState<{incoming:Req[];outgoing:Req[];friends:Friend[]}>({incoming:[],outgoing:[],friends:[]});
+ const [error,setError]=useState("");const [busy,setBusy]=useState("");
+ const t=lang==="en"?{title:"Your connections",sub:"People who mutually agreed to stay in touch.",friends:"Friends",incoming:"Requests for you",outgoing:"Sent requests",empty:"No connections yet. Meet someone in a chat and choose Stay in touch.",accept:"Accept",decline:"Not now",pending:"Waiting for response",back:"Back to chat",err:"Could not load friends. Start a chat session first."}:{title:"আপনার বন্ধুরা",sub:"যাদের সঙ্গে দুজনের সম্মতিতে যোগাযোগ রাখা হবে।",friends:"বন্ধু",incoming:"আপনার কাছে আসা অনুরোধ",outgoing:"পাঠানো অনুরোধ",empty:"এখনো কোনো বন্ধু নেই। চ্যাটে পরিচিত হয়ে Stay in touch নির্বাচন করুন।",accept:"গ্রহণ করুন",decline:"এখন নয়",pending:"উত্তরের অপেক্ষায়",back:"চ্যাটে ফিরুন",err:"বন্ধুদের তালিকা লোড হয়নি। আগে একটি চ্যাট সেশন শুরু করুন।"};
+ async function load(){try{const r=await fetch("/api/friends",{cache:"no-store"});const d=await r.json();if(!r.ok){setError(d.error||t.err);return;}setData(d);setError("");}catch{setError(t.err);}}
+ useEffect(()=>{load();},[]);
+ async function respond(id:string,accept:boolean){setBusy(id);try{const r=await fetch("/api/friends",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"respond",requestId:id,accept})});const d=await r.json();if(!r.ok){setError(d.error||t.err);return;}await load();}catch{setError(t.err);}finally{setBusy("");}}
+ return <main className="chatApp" style={{minHeight:"100vh",padding:"24px 18px"}}>
+ <nav className="chatNav"><Link className="chatBrand" href="/"><span>BAUET <b>STRANGERS</b><small>PRIVATE CAMPUS CONNECTIONS</small></span></Link><div className="chatNavActions"><button className="langToggle" onClick={()=>setLang(lang==="en"?"bn":"en")}>{lang==="en"?"বাংলা":"English"}</button><Link className="logoutBtn" href="/chat">{t.back}</Link></div></nav>
+ <section style={{width:"min(100%,760px)",margin:"36px auto",background:"var(--panel,#fff)",border:"1px solid var(--line,#e5eae5)",borderRadius:18,padding:"clamp(18px,4vw,30px)",boxShadow:"0 12px 38px #233a2a0b"}}>
+ <div className="eyebrow">BAUET STRANGERS</div><h1 style={{fontSize:"clamp(27px,5vw,36px)",margin:"10px 0 5px",color:"var(--text,#18231d)"}}>{t.title}</h1><p style={{color:"var(--muted,#68736c)",fontSize:14,margin:"0 0 25px"}}>{t.sub}</p>
+ {error&&<p role="alert" className="chatError">{error}</p>}
+ <section style={{marginTop:22}}><h2 style={{fontSize:16,marginBottom:12}}>{t.friends} · {data.friends.length}</h2>{data.friends.length?data.friends.map((f,i)=><div key={f.id} style={{display:"flex",alignItems:"center",gap:12,padding:"13px 14px",border:"1px solid var(--line,#e5eae5)",borderRadius:12,marginBottom:8}}><span className="avatarMark">✦</span><div style={{flex:1}}><strong style={{fontSize:13}}>Anonymous connection {String(i+1).padStart(2,"0")}</strong><small style={{display:"block",color:"var(--muted,#68736c)",marginTop:3}}>Mutual consent confirmed</small></div><span style={{color:"#347653",fontSize:12}}>●</span></div>):<p style={{fontSize:13,color:"var(--muted,#68736c)"}}>{t.empty}</p>}</section>
+ <section style={{marginTop:26}}><h2 style={{fontSize:16,marginBottom:12}}>{t.incoming} · {data.incoming.length}</h2>{data.incoming.map(r=><div key={r.id} style={{display:"flex",alignItems:"center",gap:9,flexWrap:"wrap",padding:12,border:"1px solid var(--line,#e5eae5)",borderRadius:12,marginBottom:8}}><span style={{flex:1,fontSize:13}}>Anonymous connection wants to stay in touch</span><button className="findBtn" disabled={busy===r.id} onClick={()=>respond(r.id,true)}>{t.accept}</button><button className="logoutBtn" disabled={busy===r.id} onClick={()=>respond(r.id,false)}>{t.decline}</button></div>)}</section>
+ <section style={{marginTop:26}}><h2 style={{fontSize:16,marginBottom:12}}>{t.outgoing} · {data.outgoing.length}</h2>{data.outgoing.length?data.outgoing.map(r=><div key={r.id} style={{padding:13,border:"1px solid var(--line,#e5eae5)",borderRadius:12,marginBottom:8,fontSize:13}}>{t.pending}</div>):<p style={{fontSize:13,color:"var(--muted,#68736c)"}}>—</p>}</section>
+ </section></main>;
+}
