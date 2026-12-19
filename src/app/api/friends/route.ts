@@ -53,6 +53,20 @@ export async function POST(req: NextRequest) {
       if (insertError) return jsonError("Could not send your request.", 500);
       return Response.json({ ok: true, status: "pending" });
     }
+    if (action === "reconnect") {
+      const friendId = String(body.friendId || "");
+      if (!friendId || friendId === user.id) return jsonError("Invalid friend.", 400);
+      const { data: relation, error: relationError } = await supabase.from("friend_requests")
+        .select("id,status,requester_id,recipient_id")
+        .or(`and(requester_id.eq.${user.id},recipient_id.eq.${friendId}),and(requester_id.eq.${friendId},recipient_id.eq.${user.id})`)
+        .eq("status", "accepted").maybeSingle();
+      if (relationError || !relation) return jsonError("You can only reconnect with an accepted friend.", 403);
+      const { data: created, error: createError } = await supabase.from("chat_sessions")
+        .insert({ participant_a: user.id, participant_b: friendId, status: "matched", matched_at: new Date().toISOString() })
+        .select("id").single();
+      if (createError || !created) return jsonError("Could not reopen this conversation.", 500);
+      return Response.json({ ok: true, sessionId: created.id, status: "matched" });
+    }
     if (action === "respond") {
       const id = String(body.requestId || "");
       const status = body.accept === true ? "accepted" : "declined";
