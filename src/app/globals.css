@@ -155,3 +155,105 @@ footer small a{color:#347653}
 .messengerReplyQuote span{color:#405247}
 .headerEndBtn{background:#fff5f4;border-color:#f0d5d3;color:#a44d58}
 @media(max-width:760px){.homeHero{padding:72px 0 58px;min-height:0}.homeHero:before{width:280px;height:280px;right:-130px;top:180px}.hero h1{font-size:clamp(42px,11vw,58px)}.features{padding:48px 0 58px}.feature{box-shadow:none}.chatNav{height:66px}.chatWrap{margin-top:24px}.chatSingleLayout{margin-top:18px}.chatMain{min-height:560px}.chatMain .chatMessages{background:#fbfcfb}.chatComposerArea{padding:12px}.authPanel{box-shadow:0 10px 30px #233a2a0a}}
+
+
+/* Cohesive BAUET STRANGERS visual palette — warm ivory, forest green, sage */
+:root{
+ --bg:#f5f7f4;--panel:#ffffff;--muted:#65746a;--text:#17291f;
+ --line:#e1e8e1;--accent:#1f6848;--cyan:#a8c7b1;
+ --brand:#1f6848;--brand-dark:#164b35;--soft:#edf4ee;--gold:#b28a45;
+}
+html,body{background:#f5f7f4!important;color:#17291f!important}
+body{color-scheme:light}
+::selection{background:#cfe2d3;color:#173b28}
+a{color:inherit}
+.nav,.chatNav,.authNav{border-color:#e1e8e1!important}
+.brand,.chatBrand{color:#17291f!important}
+.brand b,.chatBrand b{color:#1f6848!important}
+.brandMark{background:#1f6848!important;color:#fff!important}
+.navTag,.chatBrand small{color:#77867b!important}
+.navLink,.secondary{color:#526457!important}
+.homeLang,.langToggle,.logoutBtn,.refreshAdmin,.refreshBtn{
+ background:#fff!important;border:1px solid #d9e3da!important;color:#304b39!important;
+}
+.homeJoin,.primary,.submitBtn,.authSubmit,.sendBtn,.findBtn{
+ background:#1f6848!important;color:#fff!important;border:1px solid #1f6848!important;
+ box-shadow:0 3px 9px rgba(31,104,72,.12)!important;
+}
+.homeJoin:hover,.primary:hover,.submitBtn:hover,.authSubmit:hover,.sendBtn:hover,.findBtn:hover{background:#164b35!important}
+.eyebrow,.chatEyebrow{color:#347653!important}
+.pulse{background:#4a9a6b!important;box-shadow:0 0 0 4px rgba(74,154,107,.13)!important}
+.hero h1,.sectionIntro h2,.authCard h1,.authPanel h1,.adminTop h1{color:#17291f!important}
+.hero em,.sectionIntro em,.authCard em{color:#286b4d!important;background:none!important}
+.lead,.chatHeading p,.authLead,.authPanel p,.adminTop p{color:#65746a!important}
+.trust,.feature p,footer{color:#758278!important}
+.trust span{color:#286b4d!important}
+.homeHero:before{background:radial-gradient(circle,#e4eee5 0%,#edf3ed 48%,transparent 72%)!important}
+.features,footer{border-color:#e1e8e1!important}
+.feature,.authPanel,.authCard,.adminStudent,.adminSummary div,.chatPanel,.chatMain,.chatSidebar{
+ background:#fff!important;border:1px solid #e1e8e1!important;box-shadow:0 8px 28px rgba(27,54,35,.055)!important;
+}
+.feature h3,.adminStudent>p,.studentMeta strong,.chatPanelHead strong{color:#20372a!important}
+.authForm label,.authCard label,.matchPanel label{color:#344b3a!important}
+.authForm input,.authForm select,.authCard input,.authCard select,.matchPanel select{
+ background:#fbfcfa!important;border:1px solid #d9e3da!important;color:#20372a!important;
+}
+.authForm input:focus,.authForm select:focus{border-color:#5d9872!important;box-shadow:0 0 0 3px rgba(93,152,114,.12)!important}
+.authIcon,.searchPulse,.emptyIcon,.avatarMark{background:#e9f2eb!important;color:#286b4d!important}
+.authBottom a,.authFoot,.adminSummary strong{color:#286b4d!important}
+.authError,.chatError{background:#fff1ef!important;border-color:#f0d2cd!important;color:#a4443d!important}
+.authSuccess{background:#edf7ef!important;border-color:#cfe5d3!important;color:#286b4d!important}
+.adminSummary span,.studentMeta small,.adminTop p,.adminStudent>p{color:#68776c!important}
+.adminStatus{background:#fff5e5!important;color:#926a28!important}
+.adminStatus.approved{background:#eaf5ed!important;color:#286b4d!important}
+.adminStatus.rejected{background:#fff0ef!important;color:#a4443d!important}
+.approveBtn{background:#e2f0e5!important;color:#1f6848!important}
+.rejectBtn{background:#fff0ef!important;color:#a4443d!important}
+.chatApp{background:#f5f7f4!important;color:#17291f!important}
+.chatPanelHead{background:#fff!important;border-color:#e7ece7!important}
+.chatPanelHead small{color:#728075!important}
+.statusDot.active{background:#3d9664!important;box-shadow:0 0 8px rgba(61,150,100,.3)!important}
+.secureTag{background:#eff6f0!important;border-color:#d8e8db!important;color:#286b4d!important}
+.chatMessages{background:#f9fbf8!important;scrollbar-color:#cbd9cd transparent!important}
+.messageBubble,.chatMain .messageRow:not(.mine) .messageBubble{
+ background:#edf1ed!important;border:1px solid #e1e8e1!important;color:#263b2d!important;
+}
+.messageRow.mine .messageBubble,.mine .messageBubble{
+ background:#dceee1!important;border:1px solid #cde3d2!important;color:#1b432b!important;
+}
+.messageMeta,.seenMark{color:#6c806f!important}
+.messageMeta button{color:#286b4d!important}
+.chatComposerArea{background:#fff!important;border-color:#e6ece6!important}
+.chatComposer{background:#f8faf7!important;border-color:#dce5dc!important}
+.chatComposer input{color:#1d3024!important}
+.chatComposer input::placeholder{color:#87948a!important}
+.emojiBtn{background:#edf4ee!important;color:#286b4d!important}
+.endChatBtn{color:#a34e52!important}
+.replyPreview{background:#eff5f0!important;border-left-color:#347653!important;color:#405247!important}
+.replyPreview button{color:#52645a!important}
+.emojiTray{background:#fff!important;border-color:#e1e8e1!important}
+.emojiTray button:hover,.messageActionTray button:hover{background:#edf4ee!important}
+.chatSafety,.waitingState,.emptyState{color:#738176!important}
+.waitingState strong,.emptyState strong{color:#263b2d!important}
+.messageActionTray{background:#fff!important;border-color:#dce5dc!important;box-shadow:0 8px 25px rgba(30,55,36,.16)!important}
+.messageActionTray .replyAction{color:#286b4d!important;border-color:#e1e8e1!important}
+.reactionPills span{background:#eff5f0!important;border-color:#dce8de!important;color:#31563e!important}
+.messengerReplyQuote{background:#edf4ee!important;border-left-color:#347653!important}
+.messengerReplyQuote small{color:#286b4d!important}
+.messengerReplyQuote span{color:#405247!important}
+.headerEndBtn{background:#fff3f1!important;border-color:#f0d5d1!important;color:#a34e52!important}
+.matchPanel,.tableWrap{background:#fff!important;border-color:#e1e8e1!important}
+.matchPanel h2,.appContent h1{color:#17291f!important}
+.segmented button{background:#f7faf7!important;color:#5c6e60!important;border-color:#dce5dc!important}
+.segmented button.active,.chip.selected{background:#1f6848!important;color:#fff!important;border-color:#1f6848!important}
+.chip{background:#fff!important;color:#536457!important;border-color:#dce5dc!important}
+.status.pending{background:#fff5e5!important;color:#926a28!important}
+.status.approved{background:#eaf5ed!important;color:#286b4d!important}
+.status.rejected{background:#fff0ef!important;color:#a4443d!important}
+.rowActions button{background:#eff5f0!important;color:#286b4d!important;border-color:#dce5dc!important}
+.rowActions button+button{background:#fff0ef!important;color:#a4443d!important}
+@media(max-width:760px){
+ .chatApp{background:#f5f7f4!important}
+ .chatSingleLayout .chatMain{background:#fff!important}
+ .chatMain .chatMessages{background:#f9fbf8!important}
+}
