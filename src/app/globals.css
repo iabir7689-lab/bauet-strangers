@@ -257,3 +257,52 @@ a{color:inherit}
  .chatSingleLayout .chatMain{background:#fff!important}
  .chatMain .chatMessages{background:#f9fbf8!important}
 }
+
+
+/* Clean Two Strangers-style chat header and report flow */
+.chatTopBar{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;min-height:76px;padding:14px 18px!important;background:#fff!important}
+.chatConnection{display:flex;align-items:center;gap:11px;min-width:0}
+.connectionAvatar{width:38px;height:38px;display:grid;place-items:center;flex:0 0 38px;border-radius:50%;background:#eaf3ec;color:#286b4d;font-size:18px;font-weight:800}
+.connectionCopy{display:flex;flex-direction:column;gap:5px;min-width:0}
+.connectionCopy strong{font-size:14px;font-weight:750;color:#20372a;line-height:1.2}
+.connectionCopy small{display:flex;align-items:center;gap:7px;font-size:11px;color:#68796d}
+.connectionCopy .statusDot{width:7px;height:7px;display:inline-block;border-radius:50%;background:#aab5ac;flex:0 0 7px}
+.connectionCopy .statusDot.active{background:#32a568;box-shadow:0 0 0 3px #32a5681c}
+.chatHeaderActions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:nowrap}
+.chatActionBtn{min-height:36px;padding:8px 14px;border:1px solid #dce5dc;border-radius:9px;background:#fff;color:#405247;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+.chatActionBtn:hover{transform:translateY(-1px)}
+.chatActionBtn:disabled{opacity:.55;cursor:wait;transform:none}
+.chatActionBtn.nextAction{background:#1f6848;border-color:#1f6848;color:#fff}
+.chatActionBtn.nextAction:hover{background:#164b35}
+.chatActionBtn.reportAction{background:#fff8eb;border-color:#f0dfbd;color:#8a6428}
+.chatActionBtn.reportAction:hover{background:#fff1d7}
+.chatActionBtn.blockAction{background:#fff;border-color:#f0d8d6;color:#a34e52}
+.chatActionBtn.blockAction:hover{background:#fff1ef}
+.stayTouchBtn{padding:7px 10px;border:1px solid #d8e8dc;border-radius:8px;background:#eff7f0;color:#286b4d;font-size:10px;font-weight:700;white-space:nowrap}
+.reportOverlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px;background:rgba(17,35,24,.42);backdrop-filter:blur(4px)}
+.reportDialog{position:relative;width:min(100%,430px);padding:26px;background:#fff;border:1px solid #e1e8e1;border-radius:18px;box-shadow:0 24px 80px rgba(20,45,28,.22);color:#20372a}
+.reportClose{position:absolute;top:12px;right:14px;width:32px;height:32px;border:0;border-radius:50%;background:#f2f5f2;color:#607166;font-size:22px;cursor:pointer}
+.reportEyebrow{margin:2px 0 10px;color:#347653;font-size:9px;font-weight:800;letter-spacing:1.4px}
+.reportDialog h2{margin:0 34px 8px 0;color:#20372a;font-size:21px;letter-spacing:-.4px}
+.reportDialog p{margin:0 0 18px;color:#6a796e;font-size:12px;line-height:1.65}
+.reportReasons{display:grid;gap:8px}
+.reportReason{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:12px 13px;border:1px solid #e1e8e1;border-radius:10px;background:#fbfcfa;color:#304b39;text-align:left;font-size:12px;cursor:pointer}
+.reportReason.selected{border-color:#39815a;background:#eff7f0;color:#1f6848}
+.reportReason i{width:19px;height:19px;display:grid;place-items:center;border:1px solid #d4dfd5;border-radius:50%;font-size:11px;font-style:normal}
+.reportReason.selected i{background:#1f6848;border-color:#1f6848;color:#fff}
+.reportDialogActions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}
+.reportCancel,.reportSubmit{min-height:38px;padding:9px 13px;border-radius:9px;font-size:11px;font-weight:750;cursor:pointer}
+.reportCancel{border:1px solid #dce5dc;background:#fff;color:#526457}
+.reportSubmit{border:1px solid #1f6848;background:#1f6848;color:#fff}
+.reportSubmit:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:600px){
+ .chatTopBar{min-height:unset;padding:11px 12px!important;gap:9px!important;flex-wrap:wrap!important}
+ .chatConnection{gap:8px;flex:1 1 100%;padding-bottom:2px}
+ .connectionAvatar{width:32px;height:32px;flex-basis:32px;font-size:15px}
+ .connectionCopy strong{font-size:13px}
+ .connectionCopy small{font-size:10px}
+ .chatHeaderActions{width:100%;display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:7px}
+ .chatActionBtn{min-height:36px;padding:8px 5px;font-size:11px}
+ .stayTouchBtn{width:100%}
+ .reportDialog{padding:23px 18px 18px;border-radius:15px}
+}
