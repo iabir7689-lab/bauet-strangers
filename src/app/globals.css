@@ -24,3 +24,7 @@
 /* Official BAUET crest in the site brand */
 .brandCrest{width:34px;height:36px;object-fit:contain;display:block;flex:0 0 auto;filter:drop-shadow(0 2px 8px rgba(0,0,0,.22))}
 footer .brandCrest{width:32px;height:34px}
+
+/* Official BAUET crest on chat header */
+.chatLogo{object-fit:contain;background:transparent;border-radius:0;padding:1px;flex:0 0 auto}
+@media(max-width:600px){.chatLogo{width:32px;height:32px}}
