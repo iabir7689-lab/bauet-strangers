@@ -1,26 +1,4 @@
-import Link from "next/link";
-
-const features = [
-  ["🎭", "Anonymous by default", "Your real identity stays private in conversations."],
-  ["⚡", "Random campus match", "Meet another verified BAUET student in seconds."],
-  ["🎓", "Department & batch", "Find people across departments and batches."],
-  ["💬", "Interest-based chat", "Start with something you both enjoy."],
-];
-
-export default function Home() {
-  return <main className="shell">
-    <nav className="nav"><div className="brand"><span className="brandMark">B</span> BAUET <b>STRANGERS</b></div><span className="navTag">CAMPUS CONNECTIONS</span><Link className="navLink" href="/register">Join now</Link></nav>
-    <section className="hero">
-      <div className="eyebrow"><span className="pulse"/> EXCLUSIVELY FOR THE BAUET COMMUNITY</div>
-      <h1>Meet someone new.<br/><em>Stay anonymous.</em></h1>
-      <p className="lead">A place to have real conversations with fellow BAUET students — without sharing your identity upfront.</p>
-      <div className="actions"><Link className="primary" href="/register">Get started <span>→</span></Link><a className="secondary" href="#how">How it works</a></div>
-      <div className="trust"><span>✦</span> University verification required <i/> Private by design</div>
-      <div className="orb orb1"/><div className="orb orb2"/>
-    </section>
-    <section className="features" id="how"><div className="sectionIntro"><span className="eyebrow">MADE FOR CAMPUS LIFE</span><h2>Your campus.<br/><em>A whole new connection.</em></h2></div>
-      <div className="featureGrid">{features.map(([icon,title,desc])=><article className="feature" key={title}><div className="featureIcon">{icon}</div><h3>{title}</h3><p>{desc}</p></article>)}</div>
-    </section>
-    <footer><div className="brand"><span className="brandMark">B</span> BAUET <b>STRANGERS</b></div><span>Built for better campus conversations.</span><small><a href="/chat">Chat preview</a> · <a href="/admin">Admin preview</a> · Community guidelines apply.</small></footer>
-  </main>;
-}
+"use client";
+import {useState} from "react";import Link from "next/link";
+const content={en:{tag:"EXCLUSIVELY FOR THE BAUET COMMUNITY",headline:"Meet someone new.",sub:"Stay anonymous.",lead:"A safer space for real conversations with fellow BAUET students — without revealing your identity.",join:"Get started",login:"Log in",how:"How it works",trust:"University verification required",private:"Private by design",made:"MADE FOR CAMPUS LIFE",section:"Your campus.",section2:"A whole new connection.",features:[["🎭","Anonymous by default","Your identity stays private in conversations."],["⚡","Random campus match","Meet another verified BAUET student."],["🎓","Across departments","Connect across departments and batches."],["💬","Easy conversations","Start with shared interests and emojis."]],footer:"Built for better campus conversations."},bn:{tag:"শুধুমাত্র BAUET পরিবারের জন্য",headline:"নতুন কারো সাথে পরিচিত হোন।",sub:"পরিচয় থাকুক গোপন।",lead:"নিজের পরিচয় প্রকাশ না করেই BAUET-এর শিক্ষার্থীদের সঙ্গে কথা বলার নিরাপদ জায়গা।",join:"শুরু করুন",login:"লগ ইন",how:"যেভাবে কাজ করে",trust:"বিশ্ববিদ্যালয় পরিচয় যাচাই",private:"পরিচয় গোপন থাকে",made:"ক্যাম্পাস জীবনের জন্য",section:"আপনার ক্যাম্পাস।",section2:"নতুন এক যোগাযোগ।",features:[["🎭","পরিচয় গোপন","কথোপকথনে আপনার পরিচয় গোপন থাকবে।"],["⚡","র‍্যান্ডম ম্যাচ","অন্য একজন যাচাইকৃত BAUET শিক্ষার্থীর সঙ্গে পরিচিত হন।"],["🎓","বিভাগের সীমানা ছাড়িয়ে","বিভিন্ন বিভাগ ও ব্যাচের শিক্ষার্থীদের সঙ্গে যুক্ত হন।"],["💬","সহজ কথোপকথন","আগ্রহের বিষয় ও ইমোজি দিয়ে কথা শুরু করুন।"]],footer:"ক্যাম্পাসে সুন্দর যোগাযোগের জন্য তৈরি।"}};
+export default function Home(){const [lang,setLang]=useState<"en"|"bn">("en");const t=content[lang];return <main className="shell"><nav className="nav"><Link className="brand" href="/"><span className="brandMark">B</span> BAUET <b>STRANGERS</b></Link><span className="navTag">CAMPUS CONNECTIONS</span><div className="homeNavActions"><button className="homeLang" onClick={()=>setLang(lang==="en"?"bn":"en")}>{lang==="en"?"বাংলা":"English"}</button><Link className="navLink" href="/login">{t.login}</Link><Link className="homeJoin" href="/register">{t.join} →</Link></div></nav><section className="hero homeHero"><div className="eyebrow"><span className="pulse"/> {t.tag}</div><h1>{t.headline}<br/><em>{t.sub}</em></h1><p className="lead">{t.lead}</p><div className="actions"><Link className="primary" href="/register">{t.join} <span>→</span></Link><a className="secondary" href="#how">{t.how}</a></div><div className="trust"><span>✦</span> {t.trust} <i/> {t.private}</div><div className="orb orb1"/><div className="orb orb2"/></section><section className="features" id="how"><div className="sectionIntro"><span className="eyebrow">{t.made}</span><h2>{t.section}<br/><em>{t.section2}</em></h2></div><div className="featureGrid">{t.features.map(([icon,title,desc])=><article className="feature" key={title}><div className="featureIcon">{icon}</div><h3>{title}</h3><p>{desc}</p></article>)}</div></section><footer><div className="brand"><span className="brandMark">B</span> BAUET <b>STRANGERS</b></div><span>{t.footer}</span><small><Link href="/login">{t.login}</Link> · <Link href="/register">{t.join}</Link> · Community guidelines apply.</small></footer></main>}
