@@ -8,6 +8,14 @@ export async function POST(req: NextRequest) {
       return jsonError("Confirm that you are 18 or older and agree to the community rules.");
     }
     const supabase = db();
+    const existing = await currentUser();
+    if (existing) {
+      const { data: account } = await supabase.from("student_accounts").select("id,role,verification_status,student_id_hash").eq("id", existing.id).maybeSingle();
+      if (account?.verification_status === "approved" && String(account.student_id_hash || "").startsWith("guest:")) {
+        await setSession(account.id, account.role || "student");
+        return Response.json({ ok: true, reused: true });
+      }
+    }
     const guestKey = `guest:${crypto.randomUUID()}`;
     const { data, error } = await supabase.from("student_accounts").insert({
       student_id_hash: guestKey,
