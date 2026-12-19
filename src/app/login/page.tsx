@@ -1,0 +1,11 @@
+"use client";
+import { FormEvent,useState } from "react";
+import Link from "next/link";
+export default function LoginPage(){
+ const [studentId,setStudentId]=useState("");const [password,setPassword]=useState("");const [busy,setBusy]=useState(false);const [error,setError]=useState("");
+ async function submit(e:FormEvent){e.preventDefault();setBusy(true);setError("");try{const r=await fetch("/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({studentId,password})});const d=await r.json();if(!r.ok)throw new Error(d.error||"Login failed.");window.location.href=d.role==="admin"?"/admin":"/chat";}catch(e){setError(e instanceof Error?e.message:"Something went wrong.");}finally{setBusy(false);}}
+ const field={width:"100%",padding:"13px 14px",border:"1px solid #30394a",borderRadius:12,background:"#101722",color:"#f5f7fb",fontSize:15,boxSizing:"border-box" as const};
+ return <main className="shell" style={{minHeight:"100vh",padding:"24px 18px"}}><nav className="nav"><Link className="brand" href="/"><span className="brandMark">B</span> BAUET <b>STRANGERS</b></Link><Link className="navLink" href="/register">Join now</Link></nav>
+ <section style={{maxWidth:480,margin:"64px auto",padding:26,border:"1px solid #273244",borderRadius:22,background:"#111a27"}}><div className="eyebrow">WELCOME BACK</div><h1 style={{fontSize:34,margin:"12px 0"}}>Log in</h1><p style={{color:"#aab5c5",lineHeight:1.6}}>Use the student ID and password you registered with.</p>
+ <form onSubmit={submit} style={{display:"grid",gap:17,marginTop:26}}><label>Student ID<input required value={studentId} onChange={e=>setStudentId(e.target.value)} autoComplete="username" style={{...field,display:"block",marginTop:7}}/></label><label>Password<input required type="password" value={password} onChange={e=>setPassword(e.target.value)} autoComplete="current-password" style={{...field,display:"block",marginTop:7}}/></label><button className="primary" disabled={busy} style={{border:0,justifyContent:"center",cursor:"pointer"}}>{busy?"Checking…":"Log in →"}</button>{error&&<p role="alert" style={{color:"#ff9b9b"}}>{error}</p>}</form><p style={{color:"#aab5c5",marginTop:20}}>New here? <Link href="/register" style={{color:"#d9c18b"}}>Create an account</Link></p></section></main>;
+}
